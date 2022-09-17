@@ -32,61 +32,61 @@ As usual we create new menu item from web interface, nothing special is required
 
 Let's imagine we have some class ExampleCalcClass for calculation which required by ExampleClass where we use it
 
-public interface IExampleCalc
-{
-    int someMethod(int _a, int _b){}
-}
-
-public class ExampleCalcClass implements IExampleCalc
-{
-    int someMethod(int _a, int _b)
+    public interface IExampleCalc
     {
-        return _a + _b;
-    }
-}
-
-public class ExampleClass
-{
-    private IExampleCalc calc;
-
-    public void new(IExampleCalc _calc)
-    {
-        calc = _calc;
+        int someMethod(int _a, int _b){}
     }
 
-    int someUsage(int _a, int _b)
+    public class ExampleCalcClass implements IExampleCalc
     {
-        return 
+        int someMethod(int _a, int _b)
+        {
+            return _a + _b;
+        }
     }
 
-    public static void main(Args _args)
+    public class ExampleClass
     {
-        ExampleCalcClass calc = new ExampleCalcClass();
-        ExampleClass example = new ExampleClass(calc);
+        private IExampleCalc calc;
+
+        public void new(IExampleCalc _calc)
+        {
+            calc = _calc;
+        }
+
+        int someUsage(int _a, int _b)
+        {
+            return 
+        }
+
+        public static void main(Args _args)
+        {
+            ExampleCalcClass calc = new ExampleCalcClass();
+            ExampleClass example = new ExampleClass(calc);
+        }
     }
-}
 
 When you need to create unit test for ExampleClass you need to create mock object to test only ExampleClass so we create mock object of ExampleCalcClass using NDMock
 
-public class ExampleCalcClassMock implements IExampleCalc
-{
-    private static NDMockArgsList mockData;
-
-    public void new()
+    public class ExampleCalcClassMock implements IExampleCalc
     {
-        mockData = NDMockArgsList::checkCreate(mockData);
-    }
+        private static NDMockArgsList mockData;
 
-    public static NDMockArgsList getMockData()
-    {
-        return mockData;
-    }
+        public void new()
+        {
+            mockData = NDMockArgsList::checkCreate(mockData);
+        }
 
-    public int someMethod(int _a, int _b)
-    {
-        return mockData.call(methodStr(ExampleCalcClassMock, someMethod))
-            .withArg(identifierStr(_a), _a)
-            .withArg(identifierStr(_b), _b)
-                .getResult();
+        public static NDMockArgsList getMockData()
+        {
+            return mockData;
+        }
+
+        public int someMethod(int _a, int _b)
+        {
+            return mockData.call(methodStr(ExampleCalcClassMock, someMethod))
+                .withArg(identifierStr(_a), _a)
+                .withArg(identifierStr(_b), _b)
+                    .getResult();
+        }
     }
-}
