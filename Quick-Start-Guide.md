@@ -22,13 +22,7 @@ Then open visual studio and build module NDMock
 
 Alternatively you can install latest deployable package from [releases](https://github.com/shadowchamber/NDMock/releases)
 
-# New menu item functionality creation
-
-## Menu item
-
-As usual we create new menu item from web interface, nothing special is required.
-
-## Example
+# Example usage
 
 Let's imagine we have some class ExampleCalcClass for calculation which required by ExampleClass where we use it
 
