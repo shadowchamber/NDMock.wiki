@@ -41,7 +41,7 @@ Let's imagine we have some class ExampleCalcClass for calculation which required
     {
         int someMethod(int _a, int _b)
         {
-            return _a + _b;
+            return _a - _b;
         }
     }
 
@@ -56,7 +56,7 @@ Let's imagine we have some class ExampleCalcClass for calculation which required
 
         int someUsage(int _a, int _b)
         {
-            return 
+            return calc.someMethod(_a, _b) + 10;
         }
 
         public static void main(Args _args)
@@ -66,7 +66,7 @@ Let's imagine we have some class ExampleCalcClass for calculation which required
         }
     }
 
-When you need to create unit test for ExampleClass you need to create mock object to test only ExampleClass so we create mock object of ExampleCalcClass using NDMock
+When you need to create unit test for ExampleClass you need to create mock object to test only ExampleClass so we create mock class of ExampleCalcClass using NDMock
 
     public class ExampleCalcClassMock implements IExampleCalc
     {
@@ -90,3 +90,27 @@ When you need to create unit test for ExampleClass you need to create mock objec
                     .getResult();
         }
     }
+
+Now we can create unit test for the ExampleClass
+
+[SysTestTarget(classStr(ExampleClass)), 
+ SysTestCaseAutomaticNumberSequences]
+public class ExampleClassTest extends SysTestCase
+{
+    public void test_someUsage()
+    {
+        // Arrange
+        IExampleCalc calc = new ExampleCalcClassMock();
+        ExampleCalcClassMock::getMockData()
+            .method(methodStr(IExampleCalc, someMethod))
+            .setResult(5);
+
+        ExampleClass example = new ExampleClass(calc);
+
+        // Act
+        int result = example.someUsage(10, 5);
+
+        // Assert
+        this.assertEquals(15, result);
+    }
+}
