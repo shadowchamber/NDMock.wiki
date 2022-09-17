@@ -87,24 +87,24 @@ When you need to create unit test for ExampleClass you need to create mock objec
 
 Now we can create unit test for the ExampleClass
 
-[SysTestTarget(classStr(ExampleClass)), 
- SysTestCaseAutomaticNumberSequences]
-public class ExampleClassTest extends SysTestCase
-{
-    public void test_someUsage()
+    [SysTestTarget(classStr(ExampleClass)), 
+     SysTestCaseAutomaticNumberSequences]
+    public class ExampleClassTest extends SysTestCase
     {
-        // Arrange
-        IExampleCalc calc = new ExampleCalcClassMock();
-        ExampleCalcClassMock::getMockData()
-            .method(methodStr(IExampleCalc, someMethod))
-            .setResult(5);
+        public void test_someUsage()
+        {
+            // Arrange
+            IExampleCalc calc = new ExampleCalcClassMock();
+            ExampleCalcClassMock::getMockData()
+                .method(methodStr(IExampleCalc, someMethod))
+                .setResult(5);
 
-        ExampleClass example = new ExampleClass(calc);
+            ExampleClass example = new ExampleClass(calc);
 
-        // Act
-        int result = example.someUsage(10, 5);
+            // Act
+            int result = example.someUsage(10, 5);
 
-        // Assert
-        this.assertEquals(15, result);
+            // Assert
+            this.assertEquals(15, result);
+        }
     }
-}
