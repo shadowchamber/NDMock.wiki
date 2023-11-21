@@ -64,16 +64,25 @@ When you need to create unit test for ExampleClass you need to create mock objec
 
     public class ExampleCalcClassMock implements IExampleCalc
     {
-        private static NDMockArgsList mockData;
+        private static MockMethodListND mockData;
 
         public void new()
         {
-            mockData = NDMockArgsList::checkCreate(mockData);
+            mockData = MockMethodListND::checkCreate(mockData);
         }
 
-        public static NDMockArgsList getMockData()
+        public static MockMethodListND getMockData()
         {
             return mockData;
+        }
+
+        public static void begin()
+        {
+            mockData = null;
+        }
+
+        public static void end()
+        {
         }
 
         public int someMethod(int _a, int _b)
@@ -95,6 +104,7 @@ Now we can create unit test for the ExampleClass
         {
             // Arrange
             IExampleCalc calc = new ExampleCalcClassMock();
+            ExampleCalcClassMock::begin();
             ExampleCalcClassMock::getMockData()
                 .method(methodStr(IExampleCalc, someMethod))
                 .setResult(5);
@@ -106,5 +116,7 @@ Now we can create unit test for the ExampleClass
 
             // Assert
             this.assertEquals(15, result);
+
+            ExampleCalcClassMock::end();
         }
     }
