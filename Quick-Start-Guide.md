@@ -83,6 +83,7 @@ When you need to create unit test for ExampleClass you need to create mock objec
 
         public static void end()
         {
+            mockData = null;
         }
 
         public int someMethod(int _a, int _b)
